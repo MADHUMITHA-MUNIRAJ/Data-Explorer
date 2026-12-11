@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Data Explorer</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="app.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#">
+          <span class="brand-mark">D</span>
+          <span>Data<span class="brand-light">Explorer</span></span>
+        </a>
+
+        <span class="header-tag">PROJECT</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          PUBLIC API · JSONPLACEHOLDER
+        </div>
+
+        <h1>Explore the <span>data.</span></h1>
+
+        <p class="hero-copy">
+          Browse posts, search instantly, and explore public API data.
+        </p>
+
+        <div class="hero-meta">
+          <span>
+            <strong id="total-count">0</strong>
+            records available
+          </span>
+
+          <span class="meta-divider"></span>
+
+          <span>Live data explorer</span>
+        </div>
+      </section>
+
+      <!-- Search and Sort -->
+      <section class="toolbar">
+        <label class="search-box" for="search-input">
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search by post title or content..."
+          />
+        </label>
+
+        <label class="sort-control" for="sort-select">
+          <span>Sort</span>
+
+          <select id="sort-select">
+            <option value="default">Default order</option>
+
+            <option value="az">Title: A to Z</option>
+
+            <option value="za">Title: Z to A</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Results Information -->
+      <div class="results-row">
+        <p id="results-summary" aria-live="polite">Loading posts...</p>
+
+        <span class="source-label">
+          <span class="source-dot"></span>
+          JSONPlaceholder
+        </span>
+      </div>
+
+      <!-- Loading State -->
+      <section id="status-panel" class="status-panel">
+        <div class="loader"></div>
+
+        <h2>Loading your data</h2>
+
+        <p>Connecting to the public API. This will only take a moment.</p>
+      </section>
+
+      <!-- Posts Cards -->
+      <section
+        id="posts-grid"
+        class="posts-grid hidden"
+        aria-label="Post cards"
+      ></section>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">⌕</div>
+
+        <h2>No matching posts</h2>
+
+        <p>Try another search term or clear your search.</p>
+
+        <button id="clear-search" class="button button-secondary" type="button">
+          Clear search
+        </button>
+      </section>
+
+      <!-- Error State -->
+      <section id="error-state" class="error-state hidden" role="alert">
+        <div class="error-icon">!</div>
+
+        <h2>We couldn't load the data</h2>
+
+        <p id="error-message">Please check your internet connection.</p>
+
+        <button id="retry-button" class="button" type="button">
+          Try again
+        </button>
+      </section>
+
+      <!-- Pagination -->
+      <nav id="pagination" class="pagination hidden" aria-label="Post pages">
+        <button
+          id="previous-button"
+          class="button button-secondary"
+          type="button"
+        >
+          ← Previous
+        </button>
+
+        <span id="page-label">Page 1</span>
+
+        <button id="next-button" class="button" type="button">Next →</button>
+      </nav>
+
+      <!-- Footer -->
+      <footer class="page-footer">
+        <span> Built with HTML, CSS & JavaScript </span>
+
+        <span>
+          Data provided by
+          <a
+            href="https://jsonplaceholder.typicode.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            JSONPlaceholder
+          </a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
