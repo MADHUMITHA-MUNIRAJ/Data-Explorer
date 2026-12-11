@@ -223,6 +223,63 @@ function renderPage() {
     resultsSummary.textContent =
         `Showing ${firstItem}–${lastItem} of ${visiblePosts.length} posts`;
 
+    // Pagination
+    pagination.classList.remove("hidden");
+
+    pageLabel.textContent =
+        `Page ${currentPage} of ${totalPages}`;
+
+    // Disable Previous on first page
+    previousButton.disabled =
+        currentPage === 1;
+
+    // Disable Next on last page
+    nextButton.disabled =
+        currentPage === totalPages;
+}
+
+// SEARCH EVENT
+searchInput.addEventListener("input", function () {
+    updateResults();
+});
+
+// SORT EVENT
+sortSelect.addEventListener("change", function () {
+    updateResults();
+});
+
+// PREVIOUS BUTTON
+previousButton.addEventListener("click", function () {
+    if (currentPage > 1) {
+        currentPage--;
+        renderPage();
+    }
+});
+
+// NEXT BUTTON
+nextButton.addEventListener("click", function () {
+    const totalPages = Math.ceil(
+        visiblePosts.length / POSTS_PER_PAGE
+    );
+
+    if (currentPage < totalPages) {
+        currentPage++;
+        renderPage();
+    }
+});
+
+// CLEAR SEARCH
+document.getElementById("clear-search")
+    .addEventListener("click", function () {
+        searchInput.value = "";
+        updateResults();
+    });
+
+// RETRY BUTTON
+document.getElementById("retry-button")
+    .addEventListener("click", function () {
+        loadPosts();
+    });
 
 // START APPLICATION
 loadPosts();
